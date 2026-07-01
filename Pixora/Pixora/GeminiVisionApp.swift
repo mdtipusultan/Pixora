@@ -1,17 +1,12 @@
-//
-//  PixoraApp.swift
-//  Pixora
-//
-//  Created by MacBook Pro M1 Pro on 7/1/26.
-//
-
 import SwiftUI
+import SwiftData
 
 @main
-struct PixoraApp: App {
+struct GeminiVisionApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: GeneratedImage.self)
     }
 }

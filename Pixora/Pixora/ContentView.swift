@@ -1,24 +1,22 @@
-//
-//  ContentView.swift
-//  Pixora
-//
-//  Created by MacBook Pro M1 Pro on 7/1/26.
-//
-
 import SwiftUI
+import SwiftData
 
 struct ContentView: View {
+    @AppStorage(Constants.UserDefaultsKeys.hasCompletedOnboarding) private var hasCompletedOnboarding = false
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        Group {
+            if hasCompletedOnboarding {
+                MainTabView()
+            } else {
+                OnboardingView()
+            }
         }
-        .padding()
+        .preferredColorScheme(nil)
     }
 }
 
 #Preview {
     ContentView()
+        .modelContainer(for: GeneratedImage.self, inMemory: true)
 }

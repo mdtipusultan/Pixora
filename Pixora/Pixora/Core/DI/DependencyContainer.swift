@@ -5,20 +5,20 @@ import SwiftData
 final class DependencyContainer {
     static let shared = DependencyContainer()
 
-    let geminiService: GeminiServiceProtocol
+    let imageGenerationService: ImageGenerationServiceProtocol
     let imageRepository: ImageRepositoryProtocol
     let generateImageUseCase: GenerateImageUseCaseProtocol
 
     init(
-        geminiService: GeminiServiceProtocol? = nil,
+        imageGenerationService: ImageGenerationServiceProtocol? = nil,
         imageRepository: ImageRepositoryProtocol? = nil
     ) {
-        let service = geminiService ?? GeminiAPIService()
-        self.geminiService = service
+        let service = imageGenerationService ?? BitmeshImageClient()
+        self.imageGenerationService = service
         let repository = imageRepository ?? ImageRepository()
         self.imageRepository = repository
         self.generateImageUseCase = GenerateImageUseCase(
-            geminiService: service,
+            imageGenerationService: service,
             imageRepository: repository
         )
     }

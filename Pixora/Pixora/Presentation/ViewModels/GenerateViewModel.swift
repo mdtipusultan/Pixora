@@ -13,7 +13,7 @@ final class GenerateViewModel {
     var generatedImage: UIImage?
     var savedGeneratedImage: GeneratedImage?
     var isLoading: Bool = false
-    var error: GeminiError?
+    var error: ImageGenerationError?
     var showResult: Bool = false
 
     private let generateImageUseCase: GenerateImageUseCaseProtocol
@@ -68,16 +68,16 @@ final class GenerateViewModel {
                 )
             }
 
-            print("[GeminiVision] Generation succeeded")
+            print("[Bitmesh] Generation succeeded")
             HapticFeedback.notification(.success)
             showResult = true
-        } catch let geminiError as GeminiError {
-            error = geminiError
-            print("[GeminiVision] Generation failed: \(geminiError.localizedDescription ?? "Unknown error")")
+        } catch let generationError as ImageGenerationError {
+            error = generationError
+            print("[Bitmesh] Generation failed: \(generationError.localizedDescription ?? "Unknown error")")
             HapticFeedback.notification(.error)
         } catch {
-            self.error = .networkFailure(error.localizedDescription)
-            print("[GeminiVision] Generation failed: \(error.localizedDescription)")
+            self.error = .networkError(error.localizedDescription)
+            print("[Bitmesh] Generation failed: \(error.localizedDescription)")
             HapticFeedback.notification(.error)
         }
 

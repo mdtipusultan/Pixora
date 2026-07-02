@@ -16,7 +16,7 @@ final class ImageRepository: ImageRepositoryProtocol {
 
     func save(image: UIImage, prompt: String, style: ImageStyle, context: ModelContext) throws -> GeneratedImage {
         guard let imageData = image.jpegData(compressionQuality: 0.9) else {
-            throw GeminiError.decodingFailed
+            throw ImageGenerationError.decodingFailed
         }
 
         let generatedImage = GeneratedImage(

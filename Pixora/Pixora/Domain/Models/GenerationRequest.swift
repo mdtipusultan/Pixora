@@ -6,7 +6,7 @@ struct GenerationRequest {
     let style: ImageStyle
     let aspectRatio: AspectRatio
 
-    var formattedPrompt: String {
-        "\(prompt) Style: \(style.displayName). Aspect ratio: \(aspectRatio.ratioLabel). High quality, detailed."
+    var bitmeshPrompt: String {
+        "\(prompt) Style: \(style.displayName). High quality, detailed."
     }
 }

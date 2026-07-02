@@ -1,0 +1,3 @@
+#include? "Config/Secrets.xcconfig"
+
+BITMESH_BASE_URL = https:/$()/api.bitmesh.ai

@@ -5,15 +5,15 @@ protocol GenerateImageUseCaseProtocol {
 }
 
 struct GenerateImageUseCase: GenerateImageUseCaseProtocol {
-    private let geminiService: GeminiServiceProtocol
+    private let imageGenerationService: ImageGenerationServiceProtocol
     private let imageRepository: ImageRepositoryProtocol
 
-    init(geminiService: GeminiServiceProtocol, imageRepository: ImageRepositoryProtocol) {
-        self.geminiService = geminiService
+    init(imageGenerationService: ImageGenerationServiceProtocol, imageRepository: ImageRepositoryProtocol) {
+        self.imageGenerationService = imageGenerationService
         self.imageRepository = imageRepository
     }
 
     func execute(request: GenerationRequest) async throws -> UIImage {
-        try await geminiService.generateImage(request: request)
+        try await imageGenerationService.generateImage(request: request)
     }
 }

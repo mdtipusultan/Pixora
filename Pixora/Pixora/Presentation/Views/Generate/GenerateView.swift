@@ -6,13 +6,16 @@ struct GenerateView: View {
     @Environment(\.modelContext) private var modelContext
 
     @State private var selectedPhotoItem: PhotosPickerItem?
+    @FocusState private var isPromptFocused: Bool
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     promptSection
-                    referenceImageSection
+                    if Constants.showReferenceImageSection {
+                        referenceImageSection
+                    }
                     styleSection
                     aspectRatioSection
 
@@ -33,7 +36,7 @@ struct GenerateView: View {
             }
             .background(Color.gvBackground.ignoresSafeArea())
             .navigationTitle("Generate")
-            .sheet(isPresented: $viewModel.showResult) {
+            .fullScreenCover(isPresented: $viewModel.showResult) {
                 if let image = viewModel.generatedImage {
                     ResultView(
                         image: image,
@@ -69,6 +72,7 @@ struct GenerateView: View {
 
                 TextField("Describe your image...", text: $viewModel.prompt, axis: .vertical)
                     .lineLimit(4...8)
+                    .focused($isPromptFocused)
                     .foregroundStyle(Color.gvTextPrimary)
 
                 HStack {
@@ -197,6 +201,7 @@ struct GenerateView: View {
             isLoading: viewModel.isLoading,
             isDisabled: !viewModel.canGenerate
         ) {
+            isPromptFocused = false
             Task { await viewModel.generate(context: modelContext) }
         }
     }

@@ -10,7 +10,7 @@ struct OnboardingView: View {
             onboardingPage(
                 icon: "wand.and.stars",
                 title: "Generate any image with AI",
-                subtitle: "Create stunning visuals from text descriptions using Google Gemini",
+                subtitle: "Create stunning visuals from text descriptions with AI",
                 isLastPage: false
             )
             .tag(0)
